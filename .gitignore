@@ -1,0 +1,13 @@
+# Rebuilt locally
+/work/
+/导师又在AI我.html
+/My-Advisor-Uses-AI.html
+/试玩片段.mp4
+/*.zip
+node_modules/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*

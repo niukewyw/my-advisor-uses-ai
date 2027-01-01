@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff6dc">
+<meta name="description" content="离送盲审还有14天。你写论文，导师问AI，奶娃负责吃瓜。一个可以离线玩的研究生生存连环画。">
+<title>导师又在 AI 我！ · 研究生生存模拟器</title>
+<link rel="icon" href="assets/art/nw0.webp">
+<link rel="stylesheet" href="src/style.css">
+<script defer src="assets/reactions.js"></script>
+<script defer src="src/story.js"></script>
+<script defer src="src/drafts.js"></script>
+<script defer src="src/game.js"></script>
+<script defer src="src/backup.js"></script>
+<script defer src="src/thesis.js"></script>
+<script defer src="src/card.js"></script>
+<script defer src="src/stickers.js"></script>
+<script defer src="src/ink.js"></script>
+<script defer src="src/cinema.js"></script>
+<script defer src="src/app.js"></script>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true">
+  <div class="corner tl"></div><div class="corner br"></div>
+  <div class="margin-sketch"></div>
+</div>
+<div class="game">
+<header class="mast">
+  <div class="brand">
+    <svg viewBox="0 0 440 106" fill="none" aria-hidden="true">
+      <path d="M14 79 4 91 34 90 28 103 208 85 333 88 386 79 361 71 404 66 357 61 201 72Z" fill="#191713"/>
+      <path d="M14 88 39 84 31 78 229 66 377 66 368 70 392 70 318 81 237 78 39 99 48 90Z" fill="#ffd41b"/>
+      <path d="m12 24 12 13m7-29 5 19m-33 18 16 5" stroke="#161411" stroke-width="5" stroke-linecap="round"/>
+      <path d="m393 8 2 15 15 6-16 4-6 13-2-15-13-5 15-4Z" stroke="#191713" stroke-width="3.5" stroke-linejoin="round" fill="#ffda21"/>
+      <path d="m414 46 12-6-2 6-10 4zm-10 10 27 3-6 5-21-4zm-6 12 19 11-2 5-18-12Z" fill="#191713"/>
+    </svg>
+    <h1 aria-label="导师又在 AI 我！"><span>导师又在</span><b>AI</b><span>我</span><i>!</i></h1>
+  </div>
+  <nav aria-label="游戏工具">
+    <button class="tool" data-go="chat" aria-label="聊天记录" title="聊天记录"><span data-icon="chat"></span><span class="nav-word">聊天记录</span><i id="new-msg" hidden></i></button>
+    <button class="tool" data-go="book" aria-label="结局图鉴" title="结局图鉴"><span data-icon="cup"></span><span class="nav-word">结局图鉴</span></button>
+    <button class="tool square" data-go="sound" id="sound" aria-label="音效"><span data-icon="sound"></span></button>
+    <button class="tool square" data-go="menu" aria-label="玩法与设置" title="玩法与设置"><span data-icon="gear"></span></button>
+  </nav>
+</header>
+<main>
+  <section class="hud" aria-label="送审倒计时与状态">
+    <div class="date">
+      <span data-icon="calendar"></span>
+      <div class="daycopy"><div>第 <b id="day">1</b> 天</div><small id="time-left">共 14 天</small></div>
+    </div>
+    <div class="readings" id="readings"></div>
+  </section>
+  <section aria-label="今日连环画" id="scene">
+    <h2 class="sr-only" id="scene-title"></h2>
+    <div class="strip">
+      <div class="frame left"><article class="panel student">
+        <img class="portrait" id="me" alt="穿蓝色连帽衫，顶着黑眼圈的研三学生" draggable="false">
+        <div class="balloon"><div id="say-me"></div></div>
+        <strong class="slip">我</strong>
+      </article></div>
+      <div class="frame middle"><article class="panel tutor">
+        <img class="portrait" id="he" alt="拿手机问 AI 的吴老师" draggable="false">
+        <div class="balloon"><div id="say-he"></div></div>
+        <strong class="slip">导师</strong>
+        <button class="ai-detail" data-go="chat" id="ai-detail"><span data-icon="spark"></span><span id="more-text">AI 原文</span><span data-icon="next"></span></button>
+      </article></div>
+      <div class="frame right"><article class="panel sidekick">
+        <div class="burst" aria-hidden="true"></div>
+        <img class="mascot" id="frog" alt="奶娃的反应" draggable="false">
+        <div class="asides" aria-hidden="true"></div>
+        <div class="balloon"><div id="say-frog"></div></div>
+        <strong class="slip">奶娃</strong>
+        <button id="poke" type="button" data-go="poke" aria-label="戳奶娃，偷看没敢发出去的话" aria-pressed="false"><span>戳我</span></button>
+      </article></div>
+    </div>
+  </section>
+  <section id="lower" aria-label="选择与反馈"></section>
+</main>
+<footer><span class="fine" id="save-note"></span><span class="goal-note">送审目标　论文 100%　·　导师心情 ≥ 60　·　血压 &lt; 100</span><button class="quiet" data-go="guide" title="查看玩法"><span data-icon="help"></span>玩法说明</button></footer>
+</div>
+<div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<dialog id="popup" aria-labelledby="pop-title">
+ <div class="pop-wrap">
+   <header class="pop-head"><h2 id="pop-title"></h2><button class="x" data-go="close" aria-label="关闭" title="关闭"><span data-icon="x"></span></button></header>
+   <div class="pop-body" id="pop-body"></div>
+ </div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<noscript>请在浏览器里启用 JavaScript 玩《导师又在 AI 我！》。游戏在本地运行。</noscript>
+</body>
+</html>
